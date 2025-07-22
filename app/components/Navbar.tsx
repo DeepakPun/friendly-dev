@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { FaBars, FaLaptopCode, FaTimes } from "react-icons/fa"
-import { NavLink } from "react-router"
+import { Link, NavLink } from "react-router"
 
 const Navbar = () => {
   const base = 'transition hover:text-blue-400'
@@ -13,7 +13,9 @@ const Navbar = () => {
         <NavLink to='/' className='flex items-center gap-2 text-lg font-bold text-blue-300'>
         <FaLaptopCode className="text-blue-400 text-xl" />
         </NavLink> 
-        <span>The Friendly Developer</span>
+        <Link to='/'>
+        <span className="md:text-3xl text-xl">The Friendly Developer</span>
+        </Link>
         {/* desktop nav */}
         <div className="hidden md:flex items-center gap-6">
           <div className="space-x-4 text-sm text-gray-300">

@@ -1,6 +1,6 @@
-import { FaArrowLeft } from "react-icons/fa"
 import type { Route } from "./+types/details"
 import type { Project } from "~/types"
+import { FaArrowLeft } from "react-icons/fa"
 import { Link } from "react-router"
 
 export async function clientLoader({request, params}:Route.ClientLoaderArgs):Promise<Project>{
@@ -11,7 +11,6 @@ export async function clientLoader({request, params}:Route.ClientLoaderArgs):Pro
 
   const project: Project = await res.json()
 
-  console.log(params.id)
   return project
 }
 
@@ -31,11 +30,14 @@ const ProjectDetailsPage = ({loaderData}: Route.ComponentProps) => {
         <div className="">
         <img src={project.image} alt={project.title} className="w-full rounded-lg shadow-md"  />
         </div>
+        <div>
+
         <h1 className="text-3xl font-bold text-blue-400 mb-4">{project.title}</h1>
         <p className="text-gray-300 text-sm mb-4">{new Date(project.date).toLocaleDateString()} . {project.category}</p>
         <div className="text-gray-200 mb-6">{project.description}</div>
         <a href={project.url} target='_blank' className="inline-block text-white bg-blue-600 hober:bg-blue-700 px-6 py-2 rounded transition">View Live Site</a>
       </div>
+        </div>
     </>
   )
 }
